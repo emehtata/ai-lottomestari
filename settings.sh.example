@@ -1,0 +1,6 @@
+#!/bin/bash
+# Azure deployment settings
+# Copy this file to settings.sh and configure with your Azure resource details
+
+export AZURE_RESOURCE_GROUP="your-resource-group"
+export AZURE_WEBAPP_NAME="your-webapp-name"

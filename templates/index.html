@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Lottomestari - Viikko {{ week }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .week-info {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .numbers-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .numbers-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .number-ball {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-ball {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .extra-ball {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .plus-ball {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .info-text {
+            text-align: center;
+            color: #999;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .number-ball {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎰 AI Lottomestari</h1>
+        <div class="week-info">Viikon {{ week }} numerot</div>
+
+        <div class="numbers-section">
+            <div class="section-title">Varsinaiset numerot (7)</div>
+            <div class="numbers-container">
+                {% for number in main_numbers %}
+                <div class="number-ball main-ball">{{ number }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="numbers-section">
+            <div class="section-title">Lisänumero</div>
+            <div class="numbers-container">
+                <div class="number-ball extra-ball">{{ extra_number }}</div>
+            </div>
+        </div>
+
+        <div class="numbers-section">
+            <div class="section-title">Plusnumero</div>
+            <div class="numbers-container">
+                <div class="number-ball plus-ball">{{ plus_number }}</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
