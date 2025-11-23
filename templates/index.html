@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Lottomestari - Viikko {{ week }}</title>
+    <title>AI Lottomestari - {{ seed }}</title>
     <style>
         * {
             margin: 0;
@@ -44,6 +44,81 @@
             font-size: 1.1em;
         }
 
+        .date-selector {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .date-selector select {
+            padding: 10px 15px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .date-selector select:hover {
+            border-color: #764ba2;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .date-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .date-selector button {
+            padding: 10px 20px;
+            font-size: 1em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .date-selector button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .date-selector button:active {
+            transform: translateY(0);
+        }
+
+        .date-selector input[type="date"] {
+            padding: 10px 15px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .date-selector input[type="date"]:hover {
+            border-color: #764ba2;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .date-selector input[type="date"]:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
         .numbers-section {
             margin-bottom: 30px;
         }
@@ -73,6 +148,16 @@
             font-weight: bold;
             color: white;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .number-ball.rolling {
+            animation: roll 0.1s infinite;
+        }
+
+        @keyframes roll {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
         }
 
         .main-ball {
@@ -110,7 +195,62 @@
 <body>
     <div class="container">
         <h1>🎰 AI Lottomestari</h1>
-        <div class="week-info">Viikon {{ week }} numerot</div>
+        <div class="week-info">Viikon onnennumerot</div>
+
+        <form class="date-selector" method="get" action="/">
+            <label for="date" style="font-weight: 600; color: #667eea;">Valitse päivä:</label>
+            <input type="date"
+                   name="date"
+                   id="date"
+                   value="{{ date }}"
+                   required>
+        </form>
+
+        <script>
+            const dateInput = document.getElementById('date');
+
+            // Auto-submit form when date changes
+            dateInput.addEventListener('change', function() {
+                // Auto-submit the form for any date
+                this.form.submit();
+            });
+
+            // Rolling animation effect
+            window.addEventListener('DOMContentLoaded', function() {
+                const allBalls = document.querySelectorAll('.number-ball');
+                const finalNumbers = [];
+
+                // Store final numbers
+                allBalls.forEach(ball => {
+                    finalNumbers.push(ball.textContent);
+                    ball.classList.add('rolling');
+                });
+
+                // Roll numbers for 1 second
+                const rollInterval = setInterval(() => {
+                    allBalls.forEach(ball => {
+                        const isMainBall = ball.classList.contains('main-ball');
+                        const isExtraBall = ball.classList.contains('extra-ball');
+                        const isPlusBall = ball.classList.contains('plus-ball');
+
+                        if (isMainBall || isExtraBall) {
+                            ball.textContent = Math.floor(Math.random() * 40) + 1;
+                        } else if (isPlusBall) {
+                            ball.textContent = Math.floor(Math.random() * 30) + 1;
+                        }
+                    });
+                }, 50);
+
+                // Stop rolling and show final numbers after 1 second
+                setTimeout(() => {
+                    clearInterval(rollInterval);
+                    allBalls.forEach((ball, index) => {
+                        ball.textContent = finalNumbers[index];
+                        ball.classList.remove('rolling');
+                    });
+                }, 1000);
+            });
+        </script>
 
         <div class="numbers-section">
             <div class="section-title">Varsinaiset numerot (7)</div>
@@ -133,6 +273,11 @@
             <div class="numbers-container">
                 <div class="number-ball plus-ball">{{ plus_number }}</div>
             </div>
+        </div>
+
+        <div class="info-text">
+            Viikko {{ week }}/{{ year }})<br>
+            Varsinaiset: 1-40 | Lisä: 1-40 | Plus: 1-30
         </div>
     </div>
 </body>
